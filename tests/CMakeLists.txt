@@ -28,6 +28,7 @@ unit/test_ChannelSettingsManager.cpp
 unit/test_ClientLifecycleManager.cpp 
 unit/test_ClientSystem.cpp 
 unit/test_ChannelBroadcastManager.cpp 
+unit/test_ChannelSystem.cpp 
 )
 target_link_libraries(unit_tests PRIVATE ft_irc CppUTestExt CppUTest)
 target_include_directories(unit_tests PRIVATE ${PROJECT_INCLUDE_DIRS})
@@ -38,6 +39,7 @@ endif()
 
 add_executable(integration_tests  test_main.cpp 
 integration/test_ClientSystem_integration.cpp 
+integration/test_ChannelSystem_integration.cpp 
 )
 target_link_libraries(integration_tests PRIVATE ft_irc CppUTestExt CppUTest)
 target_include_directories(integration_tests PRIVATE ${PROJECT_INCLUDE_DIRS})
@@ -65,8 +67,9 @@ set_source_files_properties(
 	unit/test_ClientLifecycleManager.cpp
 	unit/test_ClientSystem.cpp
 	unit/test_ChannelBroadcastManager.cpp
-
+	unit/test_ChannelSystem.cpp
 	integration/test_ClientSystem_integration.cpp
+	integration/test_ChannelSystem_integration.cpp
     PROPERTIES
     COMPILE_FLAGS "-isystem ${cpputest_SOURCE_DIR}/include -isystem ${cpputest_SOURCE_DIR}/CppUTestExt/include"
 )
